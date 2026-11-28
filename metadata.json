@@ -1,0 +1,6 @@
+{
+  "name": "NUVÉRA — AI Skincare Advisor",
+  "description": "Know Your Skin, Know Your Ingredients. Aplikasi AI Skincare Advisor netral merek untuk mendeteksi kondisi kulit, merekomendasikan bahan aktif aman, jadwal pemakaian pagi/malam, serta peringatan bahan bentrok.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
