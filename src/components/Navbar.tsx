@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home } from 'lucide-react';
+import { History, Home } from 'lucide-react';
 import type { AppStep } from '../types/skincare';
 import { NuveraLogo } from './NuveraLogo';
 
@@ -10,6 +10,8 @@ interface NavbarProps {
   onResetCustomLogo?: () => void;
   onGoHome: () => void;
   onStartAnalysis: () => void;
+  historyCount: number;
+  onOpenHistory: () => void;
 }
 
 function getStepNumber(step: AppStep): 1 | 2 | 3 | null {
@@ -34,6 +36,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   customLogoUrl,
   onGoHome,
   onStartAnalysis,
+  historyCount,
+  onOpenHistory,
 }) => {
   const activeStepNum = getStepNumber(currentStep);
 
@@ -55,7 +59,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Zona 2: Navigasi Beranda atau Indikator Langkah 1-3 */}
         <div className="flex items-center justify-center min-w-0">
           {activeStepNum ? (
-            <div className="flex items-center gap-3 sm:gap-4" aria-label={`Langkah ${activeStepNum} dari 3`}>
+            <div
+              className="flex items-center gap-3 sm:gap-4"
+              aria-label={`Langkah ${activeStepNum} dari 3`}
+            >
               <span className="text-xs sm:text-sm font-medium text-[#6B1337] whitespace-nowrap shrink-0 tabular-nums">
                 Langkah {activeStepNum} dari 3
               </span>
@@ -88,8 +95,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Zona 3: Aksi Utama / Beranda */}
+        {/* Zona 3: Riwayat & Aksi Utama / Beranda */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenHistory}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#6B1337] bg-white hover:bg-[#FBECEF] border border-[#EFE0E5] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B1337] focus-visible:ring-offset-2"
+          >
+            <History className="h-4 w-4" />
+            <span className="hidden sm:inline">Riwayat</span>
+            {historyCount > 0 && (
+              <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-[#FBECEF] text-[#6B1337] text-[11px] font-bold tabular-nums">
+                {historyCount}
+              </span>
+            )}
+          </button>
+
           {currentStep === 'landing' ? (
             <button
               type="button"

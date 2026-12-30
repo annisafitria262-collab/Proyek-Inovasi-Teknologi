@@ -2,8 +2,11 @@ import React from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Camera,
   CheckCircle2,
+  Eye,
   ShieldAlert,
+  Sparkles,
   Stethoscope,
 } from 'lucide-react';
 import type { SkinAnalysisResult } from '../types/skincare';
@@ -17,6 +20,8 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
   result,
   onViewRecommendations,
 }) => {
+  const visualObs = result.visualObservation;
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
       <div>
@@ -40,7 +45,7 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
                 {result.skinType}
               </h2>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FBECEF] text-[#6B1337] text-xs font-semibold">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+                <CheckCircle2 className="h-3.5 w-3.5"/>
                 <span>{result.confidenceLabel}</span>
               </span>
             </div>
@@ -50,6 +55,54 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
         </div>
 
         <p className="text-base text-[#2B1720] leading-relaxed">{result.skinTypeExplanation}</p>
+
+        {/* Kartu Pengamatan Visual AI (Gemini Vision) */}
+        {visualObs?.isLiveVision ? (
+          <div className="rounded-2xl bg-[#FDF7F8] border border-[#EAD4DC] p-5 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[#6B1337]">
+                <div className="h-8 w-8 rounded-lg bg-[#FBECEF] flex items-center justify-center shrink-0">
+                  <Eye className="h-4 w-4"/>
+                </div>
+                <div>
+                  <h3 className="font-sans text-sm font-bold text-[#2B1720]">
+                    Catatan Pengamatan Visual AI
+                  </h3>
+                  <p className="text-[11px] text-[#6C5560]">{visualObs.lightingNote}</p>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#6B1337] text-white text-[11px] font-semibold">
+                <Sparkles className="h-3 w-3"/>
+                <span>Gemini Vision</span>
+              </span>
+            </div>
+
+            <p className="text-sm text-[#3B242E] leading-relaxed">{visualObs.summary}</p>
+
+            {visualObs.highlights.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-0.5">
+                {visualObs.highlights.map((cue, idx) => (
+                  <span
+                    key={`${cue}-${idx}`}
+                    className="inline-flex items-center px-3 py-1 rounded-lg bg-white border border-[#EEDAE1] text-xs font-medium text-[#5A2A3E]"
+                  >
+                    {cue}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-xl bg-[#FAF6F7] border border-dashed border-[#E5D3DA] px-4 py-3 flex items-center gap-3 text-xs text-[#6C5560]">
+            <Camera className="h-4 w-4 text-[#8C4A63] shrink-0"/>
+            <span>
+              Mode profil demo aktif. Unggah atau ambil foto wajah asli untuk menampilkan{' '}
+              <strong className="text-[#520D29]">Catatan Pengamatan Visual Gemini Vision</strong>{' '}
+              secara langsung.
+            </span>
+          </div>
+        )}
 
         {/* Keluhan yang terdeteksi */}
         <div className="space-y-2.5 pt-1">
@@ -83,11 +136,11 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
           className="rounded-2xl bg-[#FEF2F2] border border-[#F5B8C0] p-5 sm:p-6 flex items-start gap-4"
         >
           <div className="h-10 w-10 rounded-xl bg-[#FCE2E5] text-[#9F1239] flex items-center justify-center shrink-0 mt-0.5">
-            <Stethoscope className="h-5 w-5" />
+            <Stethoscope className="h-5 w-5"/>
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[#881337]">
-              <ShieldAlert className="h-4 w-4 shrink-0" />
+              <ShieldAlert className="h-4 w-4 shrink-0"/>
               <h3 className="font-sans text-base font-bold">
                 Saran Rujuk ke Dokter Kulit (Sp.KK / Sp.DVE)
               </h3>
@@ -109,7 +162,7 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
 
       {/* Kotak Disclaimer Kuning Lembut */}
       <section className="rounded-2xl bg-[#FFF8E6] border border-[#F2DFB0] p-5 flex items-start gap-3.5">
-        <AlertTriangle className="h-5 w-5 text-[#9A6700] shrink-0 mt-0.5" />
+        <AlertTriangle className="h-5 w-5 text-[#9A6700] shrink-0 mt-0.5"/>
         <p className="text-sm text-[#6E4D08] leading-relaxed">
           Hasil ini perkiraan, bukan diagnosis medis. Jika jerawatmu besar dan nyeri, konsultasikan
           ke dokter kulit.
@@ -124,7 +177,7 @@ export const AnalysisResultStep: React.FC<AnalysisResultStepProps> = ({
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-semibold text-white bg-[#6B1337] hover:bg-[#520D29] rounded-xl transition-colors cursor-pointer shadow-sm whitespace-nowrap"
         >
           <span>Lihat Bahan Aktif yang Cocok</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4"/>
         </button>
       </div>
     </div>

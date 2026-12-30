@@ -96,6 +96,38 @@ export interface RoutineSchedule {
   evening: { label: string; detail: string; isActive?: boolean }[];
 }
 
+export interface VisualObservation {
+  isLiveVision: boolean;
+  lightingNote: string;
+  highlights: string[];
+  summary: string;
+}
+
+export interface ScannedActiveItem {
+  name: string;
+  role: string;
+  status: 'aman' | 'hati_hati' | 'hindari';
+  note: string;
+}
+
+export interface LabelScanResult {
+  isReadable: boolean;
+  productTypeHint: string;
+  verdict: 'cocok' | 'perlu_hati_hati' | 'sebaiknya_hindari';
+  verdictLabel: string;
+  summary: string;
+  pregnancyNote: string;
+  detectedActives: ScannedActiveItem[];
+  routineConflicts: string[];
+  usageTip: string;
+}
+
+export interface RoutineQaMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+}
+
 export interface SkinAnalysisResult {
   skinType: SkinType;
   confidenceLabel: string;
@@ -110,4 +142,5 @@ export interface SkinAnalysisResult {
   schedule: RoutineSchedule;
   conflictAlerts: ConflictAlert[];
   hasDirectConflict: boolean;
+  visualObservation?: VisualObservation | null;
 }
